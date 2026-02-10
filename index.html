@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Music Review</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <!-- Replace this with your own logo if you like -->
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Bondi Brass">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#111"/>
+              <stop offset="1" stop-color="#444"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#g)"/>
+          <path d="M18 38c12-2 20-8 28-18 2-3 6 0 3 3C39 37 30 44 18 46c-3 .5-3-7 0-8z" fill="#f1c40f" opacity="0.9"/>
+          <circle cx="46" cy="19" r="3" fill="#fff" opacity="0.85"/>
+          <text x="32" y="56" text-anchor="middle" font-size="10" fill="#fff" font-family="system-ui,Segoe UI,sans-serif">BB</text>
+        </svg>
+      </div>
+      <div>
+        <div class="title">Music Review</div>
+        <div class="subtitle">Bondi Brass</div>
+      </div>
+    </div>
+
+    <div class="headerActions">
+      <button id="refreshBtn" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls">
+      <div class="controlRow">
+        <input id="search" type="search" placeholder="Search title / composer / concert..." />
+      </div>
+
+      <div class="pillRow" id="filterPills">
+        <button class="filterPill active" data-filter="all">All</button>
+        <button class="filterPill" data-filter="green">Green</button>
+        <button class="filterPill" data-filter="yellow">Yellow</button>
+        <button class="filterPill" data-filter="none">None</button>
+      </div>
+
+      <div class="meta" id="meta"></div>
+    </section>
+
+    <section id="cards" class="cards" aria-live="polite"></section>
+
+    <section class="footnote">
+      <div class="small">
+        Data source: <a id="sourceLink" href="#" target="_blank" rel="noreferrer">Google Sheet CSV</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
